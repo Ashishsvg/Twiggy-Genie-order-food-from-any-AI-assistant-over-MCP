@@ -6,6 +6,7 @@ const cors = require("cors");
 
 // Routes
 const authRoutes = require("./routes/authRoutes");
+const restaurantRoutes = require("./routes/restaurantRoutes");
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.get("/", (req, res) => {
 
 // API routes
 app.use("/api", authRoutes);
+app.use("/api/restaurants", restaurantRoutes);
 
 // 404 handler
 app.use((req, res) => {
