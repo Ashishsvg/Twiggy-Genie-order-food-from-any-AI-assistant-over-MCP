@@ -540,9 +540,33 @@ const cancelOrder = async (req, res) => {
   }
 };
 
+const getMyOrders = async (req, res) => {
+  try {
+    const orders = await Order.find({
+      userId: req.userId,
+    })
+      .populate("restaurantId", "name city")
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      count: orders.length,
+      orders,
+    });
+  } catch (error) {
+    console.error("Get orders error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch order history",
+    });
+  }
+};
+
 module.exports = {
   previewOrder,
   placeOrder,
   trackOrder,
   cancelOrder,
+  getMyOrders,
 };

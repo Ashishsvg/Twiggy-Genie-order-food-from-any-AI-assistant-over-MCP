@@ -1,13 +1,19 @@
 import { useState } from 'react'
 import './App.css'
 
+import AppLayout from "./components/layout/AppLayout";
+
+import { AuthProvider } from "./context/AuthContext";
 function App ()
 {
-  const [ count, setCount ] = useState( 0 )
 
   return (
-    <></>
+
+
+    <AuthProvider>
+      < AppLayout />
+    </AuthProvider>
+
   )
 }
-
 export default App
