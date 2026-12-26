@@ -2,6 +2,12 @@ const mongoose = require("mongoose");
 
 const dishSchema = new mongoose.Schema(
   {
+    sourceId: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+
     restaurantId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Restaurant",
@@ -12,46 +18,20 @@ const dishSchema = new mongoose.Schema(
     name: {
       type: String,
       required: true,
-      trim: true,
     },
 
-    description: {
+    veg_type: {
       type: String,
-      default: "",
-    },
-
-    category: {
-      type: String,
-      default: "",
-    },
-
-    price: {
-      type: Number,
-      required: true,
-      min: 0,
-    },
-
-    cuisine: {
-      type: String,
-      default: "",
-    },
-
-    diet: {
-      type: String,
-      enum: ["veg", "nonveg", "eggetarian"],
       required: true,
     },
 
-    isJainFriendly: {
+    jain_friendly: {
       type: Boolean,
       default: false,
     },
 
-    spiceLevel: {
+    spice_level: {
       type: Number,
-      min: 0,
-      max: 5,
-      default: 0,
     },
 
     allergens: [
@@ -60,32 +40,25 @@ const dishSchema = new mongoose.Schema(
       },
     ],
 
-    prepTime: {
+    price: {
       type: Number,
-      default: 0,
+      required: true,
+    },
+
+    prep_minutes: {
+      type: Number,
     },
 
     rating: {
       type: Number,
       min: 0,
       max: 5,
-      default: 0,
-    },
-
-    isAvailable: {
-      type: Boolean,
-      default: true,
-    },
-
-    image: {
-      type: String,
-      default: "",
     },
   },
   { timestamps: true },
 );
 
 dishSchema.index({ restaurantId: 1, price: 1 });
-dishSchema.index({ diet: 1, allergens: 1 });
+dishSchema.index({ veg_type: 1, price: 1 });
 
 module.exports = mongoose.model("Dish", dishSchema);

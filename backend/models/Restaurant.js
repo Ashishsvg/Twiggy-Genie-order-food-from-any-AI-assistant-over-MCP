@@ -2,15 +2,16 @@ const mongoose = require("mongoose");
 
 const restaurantSchema = new mongoose.Schema(
   {
+    sourceId: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+
     name: {
       type: String,
       required: true,
       trim: true,
-    },
-
-    description: {
-      type: String,
-      default: "",
     },
 
     city: {
@@ -19,43 +20,30 @@ const restaurantSchema = new mongoose.Schema(
       index: true,
     },
 
-    address: {
+    cuisine: {
+      type: String,
+    },
+
+    description: {
       type: String,
       default: "",
     },
 
-    cuisine: [
-      {
-        type: String,
-      },
-    ],
+    lat: Number,
+
+    lng: Number,
 
     rating: {
       type: Number,
       min: 0,
       max: 5,
-      default: 0,
     },
 
-    isOpen: {
-      type: Boolean,
-      default: true,
-    },
+    open_hours: String,
 
-    location: {
-      latitude: Number,
-      longitude: Number,
-    },
+    is_open: Boolean,
 
-    deliveryFee: {
-      type: Number,
-      default: 0,
-    },
-
-    image: {
-      type: String,
-      default: "",
-    },
+    price_band: String,
   },
   { timestamps: true },
 );
