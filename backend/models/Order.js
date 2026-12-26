@@ -6,7 +6,6 @@ const orderSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
-      index: true,
     },
 
     restaurantId: {
@@ -23,13 +22,24 @@ const orderSchema = new mongoose.Schema(
           required: true,
         },
 
-        name: String,
+        name: {
+          type: String,
+          required: true,
+        },
 
-        price: Number,
+        price: {
+          type: Number,
+          required: true,
+        },
 
         quantity: {
           type: Number,
-          min: 1,
+          required: true,
+        },
+
+        subtotal: {
+          type: Number,
+          required: true,
         },
       },
     ],
@@ -41,10 +51,15 @@ const orderSchema = new mongoose.Schema(
 
     deliveryFee: {
       type: Number,
-      default: 0,
+      required: true,
     },
 
-    totalAmount: {
+    tax: {
+      type: Number,
+      required: true,
+    },
+
+    total: {
       type: Number,
       required: true,
     },
@@ -52,19 +67,19 @@ const orderSchema = new mongoose.Schema(
     status: {
       type: String,
       enum: [
-        "PLACED",
-        "ACCEPTED",
-        "PREPARING",
-        "OUT_FOR_DELIVERY",
-        "DELIVERED",
-        "CANCELLED",
+        "placed",
+        "preparing",
+        "out_for_delivery",
+        "delivered",
+        "cancelled",
       ],
-      default: "PLACED",
+      default: "placed",
     },
 
-    deliveryAddress: String,
-
-    estimatedDeliveryMinutes: Number,
+    estimatedDeliveryMinutes: {
+      type: Number,
+      required: true,
+    },
   },
   { timestamps: true },
 );

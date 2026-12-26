@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const orderConfirmationSchema = new mongoose.Schema(
+const confirmationSchema = new mongoose.Schema(
   {
     confirmationId: {
       type: String,
@@ -12,7 +12,6 @@ const orderConfirmationSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
-      index: true,
     },
 
     cartSnapshot: {
@@ -20,7 +19,7 @@ const orderConfirmationSchema = new mongoose.Schema(
       required: true,
     },
 
-    totalAmount: {
+    total: {
       type: Number,
       required: true,
     },
@@ -30,22 +29,15 @@ const orderConfirmationSchema = new mongoose.Schema(
       required: true,
     },
 
-    isUsed: {
+    used: {
       type: Boolean,
       default: false,
-    },
-
-    orderId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Order",
-      default: null,
     },
   },
   { timestamps: true },
 );
 
-// Automatic cleanup of expired records.
-// Backend must still explicitly check expiresAt.
-orderConfirmationSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+// Automatically delete expired confirmation records
+confirmationSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
-module.exports = mongoose.model("OrderConfirmation", orderConfirmationSchema);
+module.exports = mongoose.model("OrderConfirmation", confirmationSchema);
