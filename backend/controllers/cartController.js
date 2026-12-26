@@ -109,15 +109,19 @@ const addToCart = async (req, res) => {
     }
 
     // Do not mix restaurants in one cart
-    if (
-      cart.restaurantId &&
-      cart.restaurantId.toString() !== restaurant._id.toString()
-    ) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Your cart contains items from another restaurant. Clear it first.",
-      });
+    if (cart.items.length > 0) {
+      if (cart.restaurantId.toString() !== dish.restaurantId.toString()) {
+        return res.status(400).json({
+          success: false,
+          message:
+            "Your cart contains items from another restaurant. Clear it first.",
+        });
+      }
+    }
+
+    // If cart is empty, allow a new restaurant
+    if (cart.items.length === 0) {
+      cart.restaurantId = dish.restaurantId;
     }
 
     // Add to existing quantity if dish already exists
@@ -247,7 +251,93 @@ const viewCart = async (req, res) => {
   }
 };
 
+// DELETE /api/cart/items/:dishId
+const removeCartItem = async (req, res) => {
+  try {
+    const { dishId } = req.params;
+
+    const cart = await Cart.findOne({
+      userId: req.userId,
+    });
+    console.log("Requested dishId:", dishId);
+
+    console.log(
+      "Cart dish IDs:",
+      cart.items.map((item) => ({
+        dishId: item.dishId,
+        type: typeof item.dishId,
+        id: item.dishId?._id?.toString(),
+      })),
+    );
+
+    if (!cart) {
+      return res.status(404).json({
+        success: false,
+        message: "Cart not found",
+      });
+    }
+
+    const existingItem = cart.items.find(
+      (item) => item.dishId.toString() === dishId,
+    );
+
+    if (!existingItem) {
+      return res.status(404).json({
+        success: false,
+        message: "Item not found in cart",
+      });
+    }
+
+    cart.items = cart.items.filter((item) => item.dishId.toString() !== dishId);
+
+    await cart.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Item removed from cart",
+      cart,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// DELETE /api/cart
+const clearCart = async (req, res) => {
+  try {
+    const cart = await Cart.findOne({
+      userId: req.userId,
+    });
+
+    if (!cart) {
+      return res.status(404).json({
+        success: false,
+        message: "Cart not found",
+      });
+    }
+
+    cart.items = [];
+
+    await cart.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Cart cleared successfully",
+      cart,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
 module.exports = {
   addToCart,
   viewCart,
+  removeCartItem,
+  clearCart,
 };

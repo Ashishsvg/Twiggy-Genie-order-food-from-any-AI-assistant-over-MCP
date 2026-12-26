@@ -104,7 +104,16 @@ const createMcpServer = (token) => {
   // 2. Get menu
   server.tool(
     "get_menu",
-    "Get a restaurant menu filtered by the user's dietary and allergen preferences.",
+    `Get a restaurant menu filtered by the authenticated user's dietary
+  and allergen preferences.
+
+  IMPORTANT:
+  - Return the exact dish ID for every menu item.
+  - The dish ID must be the MongoDB document ID.
+  - Preserve the ID when presenting dishes to the user.
+  - Never replace the dish ID with the dish name.
+
+  The ID returned here MUST be used when calling add_to_cart.`,
     {
       restaurantId: z.string(),
     },
@@ -125,7 +134,15 @@ const createMcpServer = (token) => {
   // 3. Add to cart
   server.tool(
     "add_to_cart",
-    "Add a dish to the user's shopping cart.",
+    `Add a dish to the user's shopping cart.
+
+IMPORTANT:
+- dishId MUST be the exact MongoDB dish ID returned by get_menu.
+- NEVER pass a dish name, price, restaurant name, or description as dishId.
+- If the user refers to a dish by name, find its matching dishId from the previously retrieved menu.
+- If multiple dishes have the same name, ask the user which one they mean.
+- Never invent or guess a dishId.`,
+
     {
       dishId: z.string(),
       quantity: z.number().int().min(1).default(1),
@@ -154,6 +171,40 @@ const createMcpServer = (token) => {
     async () => {
       try {
         const result = await callBackend(token, "/api/cart");
+
+        return successResult(result);
+      } catch (error) {
+        return errorResult(error);
+      }
+    },
+  );
+  server.tool(
+    "remove_from_cart",
+    "Remove a specific dish from the user's cart. Use the exact dish ID returned by get_menu or view_cart.",
+    {
+      dishId: z.string(),
+    },
+    async ({ dishId }) => {
+      try {
+        const result = await callBackend(
+          token,
+          `/api/cart/items/${encodeURIComponent(dishId)}`,
+          "DELETE",
+        );
+
+        return successResult(result);
+      } catch (error) {
+        return errorResult(error);
+      }
+    },
+  );
+  server.tool(
+    "clear_cart",
+    "Remove all items from the user's cart. Only call this when the user explicitly asks to empty or clear their cart.",
+    {},
+    async () => {
+      try {
+        const result = await callBackend(token, "/api/cart", "DELETE");
 
         return successResult(result);
       } catch (error) {
