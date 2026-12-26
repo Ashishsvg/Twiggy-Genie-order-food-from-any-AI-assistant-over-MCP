@@ -1,8 +1,8 @@
+
 import
 {
     createContext,
     useContext,
-    useEffect,
     useState,
 } from "react";
 
@@ -16,9 +16,78 @@ export const AuthProvider = ( { children } ) =>
         localStorage.getItem( "twiggy_token" )
     );
 
-    const [ loading, setLoading ] = useState( !token );
+    const [ user, setUser ] = useState( () =>
+    {
+        const savedUser = localStorage.getItem( "twiggy_user" );
+        return savedUser ? JSON.parse( savedUser ) : null;
+    } );
+
+    const [ loading, setLoading ] = useState( false );
     const [ error, setError ] = useState( "" );
 
+    // Save authentication data
+    const saveAuth = ( data ) =>
+    {
+        localStorage.setItem( "twiggy_token", data.token );
+        localStorage.setItem( "twiggy_user", JSON.stringify( data.user ) );
+
+        setToken( data.token );
+        setUser( data.user );
+    };
+
+    // REGISTER
+    const register = async ( formData ) =>
+    {
+        try
+        {
+            setLoading( true );
+            setError( "" );
+
+            const response = await api.post( "/api/register", formData );
+
+            saveAuth( response.data );
+
+            return response.data;
+        } catch ( err )
+        {
+            const message =
+                err.response?.data?.message || "Registration failed.";
+
+            setError( message );
+            throw err;
+        } finally
+        {
+            setLoading( false );
+        }
+    };
+
+    // LOGIN
+    const login = async ( credentials ) =>
+    {
+        try
+        {
+            setLoading( true );
+            setError( "" );
+
+            const response = await api.post( "/api/login", credentials );
+
+            saveAuth( response.data );
+
+            return response.data;
+        } catch ( err )
+        {
+            const message =
+                err.response?.data?.message || "Login failed.";
+
+            setError( message );
+            throw err;
+        } finally
+        {
+            setLoading( false );
+        }
+    };
+
+    // EVALUATION SESSION
     const createSession = async ( profile = {} ) =>
     {
         try
@@ -33,17 +102,23 @@ export const AuthProvider = ( { children } ) =>
                 budget: profile.budget ?? 500,
             } );
 
-            const newToken = response.data.token;
+            const data = {
+                token: response.data.token,
+                user: null,
+            };
 
-            localStorage.setItem( "twiggy_token", newToken );
-            setToken( newToken );
+            localStorage.setItem( "twiggy_token", data.token );
+            localStorage.removeItem( "twiggy_user" );
 
-            return newToken;
+            setToken( data.token );
+            setUser( null );
+
+            return data.token;
         } catch ( err )
         {
             setError(
                 err.response?.data?.message ||
-                "Unable to create your session."
+                "Unable to create evaluation session."
             );
 
             throw err;
@@ -53,31 +128,28 @@ export const AuthProvider = ( { children } ) =>
         }
     };
 
+    // LOGOUT
     const logout = () =>
     {
         localStorage.removeItem( "twiggy_token" );
-        setToken( null );
-    };
+        localStorage.removeItem( "twiggy_user" );
 
-    useEffect( () =>
-    {
-        if ( !token )
-        {
-            createSession().catch( () => { } );
-        } else
-        {
-            setLoading( false );
-        }
-    }, [] );
+        setToken( null );
+        setUser( null );
+        setError( "" );
+    };
 
     return (
         <AuthContext.Provider
             value={ {
                 token,
+                user,
                 loading,
                 error,
-                createSession,
+                register,
+                login,
                 logout,
+                createSession,
             } }
         >
             { children }

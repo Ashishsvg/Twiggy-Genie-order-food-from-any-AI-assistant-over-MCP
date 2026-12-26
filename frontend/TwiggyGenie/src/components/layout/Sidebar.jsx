@@ -8,7 +8,10 @@ import
     Settings,
     PanelLeftClose,
     Compass,
+    LogOut
 } from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 const recentChats = [
     "Spicy street food cravings",
@@ -16,8 +19,17 @@ const recentChats = [
     "Healthy lunch ideas",
 ];
 
+
+
 export default function Sidebar ( { onNavigate, activeView = "chat" } )
 {
+    const { logout, user } = useAuth();
+    const navigate = useNavigate();
+    const handleLogout = () =>
+    {
+        logout();
+        navigate( "/login", { replace: true } );
+    };
     return (
         <aside
             className="hidden md:flex w-[260px] shrink-0 flex-col
@@ -125,27 +137,31 @@ export default function Sidebar ( { onNavigate, activeView = "chat" } )
                     ) ) }
                 </div>
             </div>
-
+            <button
+                onClick={ handleLogout }
+                className="flex items-center gap-3 w-full rounded-xl px-4 py-3 text-sm text-[#806F61] hover:bg-red-50 hover:text-red-600 transition"
+            >
+                <LogOut size={ 18 } />
+                Sign out
+            </button>
             {/* Profile */ }
             <div className="border-t border-[#382418]/10 pt-4">
-                <button className="flex items-center gap-3 w-full text-left">
+                <div className="flex items-center gap-3 w-full">
                     <div className="w-9 h-9 rounded-full bg-[#E3D4C3]
             flex items-center justify-center text-[#382418]
             font-semibold text-sm">
-                        U
+                        { user?.name?.charAt( 0 )?.toUpperCase() || "U" }
                     </div>
 
-                    <div>
-                        <p className="text-sm font-medium text-[#382418]">
-                            Your account
+                    <div className="min-w-0">
+                        <p className="text-sm font-medium text-[#382418] truncate">
+                            { user?.name || "Your account" }
                         </p>
                         <p className="text-xs text-[#806F61]">
                             Food preferences
                         </p>
                     </div>
-
-                    <Settings size={ 17 } className="ml-auto text-[#806F61]" />
-                </button>
+                </div>
             </div>
         </aside>
     );
