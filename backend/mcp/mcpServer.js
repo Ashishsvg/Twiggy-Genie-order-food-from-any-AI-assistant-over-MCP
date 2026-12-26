@@ -338,9 +338,8 @@ app.post("/mcp", async (req, res) => {
     }
   }
 });
+const PORT = process.env.PORT || process.env.MCP_PORT || 3001;
 
-const PORT = process.env.MCP_PORT || 3001;
-
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Twiggy MCP server running on port ${PORT}`);
 });
