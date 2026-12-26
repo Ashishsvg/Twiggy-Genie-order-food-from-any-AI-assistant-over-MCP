@@ -9,6 +9,12 @@ const cartSchema = new mongoose.Schema(
       unique: true,
     },
 
+    restaurantId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Restaurant",
+      default: null,
+    },
+
     items: [
       {
         dishId: {
@@ -21,6 +27,7 @@ const cartSchema = new mongoose.Schema(
           type: Number,
           required: true,
           min: 1,
+          default: 1,
         },
       },
     ],
