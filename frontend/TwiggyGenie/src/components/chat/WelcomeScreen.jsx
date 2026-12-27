@@ -1,29 +1,46 @@
+
 import { Sparkles } from "lucide-react";
 import SuggestionChips from "./SuggestionChips";
 
 export default function WelcomeScreen ( { onSelect } )
 {
     return (
-        <div className="flex-1 flex items-center justify-center
-      px-5 py-10">
+        <div className="
+            flex min-h-full w-full
+            items-center justify-center
+            px-2 py-8 sm:px-5 sm:py-10
+        ">
+            <div className="w-full max-w-2xl text-center">
 
-            <div className="max-w-2xl w-full text-center">
-
-                <div className="w-14 h-14 mx-auto mb-7
-          rounded-2xl bg-[#382418]
-          flex items-center justify-center
-          shadow-xl shadow-[#382418]/10">
-                    <Sparkles size={ 25 } className="text-[#8EC5FF]" />
+                <div className="
+                    mx-auto mb-5 sm:mb-7
+                    flex h-12 w-12 sm:h-14 sm:w-14
+                    items-center justify-center
+                    rounded-2xl bg-[#382418]
+                    shadow-xl shadow-[#382418]/10
+                ">
+                    <Sparkles
+                        size={ 23 }
+                        className="text-[#8EC5FF]"
+                    />
                 </div>
 
-                <p className="text-xs uppercase tracking-[0.22em]
-          font-semibold text-[#806F61] mb-5">
+                <p className="
+                    mb-4 sm:mb-5
+                    text-[10px] sm:text-xs
+                    font-semibold uppercase
+                    tracking-[0.2em]
+                    text-[#806F61]
+                ">
                     Welcome to Twiggy
                 </p>
 
-                <h1 className="text-4xl sm:text-5xl md:text-6xl
-          font-medium tracking-[-0.055em]
-          leading-[1.08] text-[#382418]">
+                <h1 className="
+                    text-[2.35rem] leading-[1.08]
+                    sm:text-5xl md:text-6xl
+                    font-medium tracking-[-0.055em]
+                    text-[#382418]
+                ">
                     What sounds
                     <br />
                     <span className="italic font-normal">
@@ -31,13 +48,21 @@ export default function WelcomeScreen ( { onSelect } )
                     </span>
                 </h1>
 
-                <p className="mt-6 text-sm sm:text-base
-          text-[#806F61] max-w-md mx-auto leading-relaxed">
+                <p className="
+                    mx-auto mt-4 sm:mt-6
+                    max-w-md
+                    px-2
+                    text-[13px] sm:text-base
+                    leading-relaxed
+                    text-[#806F61]
+                ">
                     Tell me what you're craving. I'll find the right
                     restaurant, explore the menu and help you order.
                 </p>
 
-                <SuggestionChips onSelect={ onSelect } />
+                <div className="mt-5 sm:mt-7">
+                    <SuggestionChips onSelect={ onSelect } />
+                </div>
 
             </div>
         </div>

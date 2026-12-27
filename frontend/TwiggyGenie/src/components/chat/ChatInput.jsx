@@ -1,9 +1,22 @@
-import { useState } from "react";
-import { ArrowUp, Paperclip } from "lucide-react";
+
+import { useState, useRef, useEffect } from "react";
+import { ArrowUp } from "lucide-react";
 
 export default function ChatInput ( { onSend, disabled = false } )
 {
     const [ message, setMessage ] = useState( "" );
+    const textareaRef = useRef( null );
+
+    // Automatically resize textarea as the user types
+    useEffect( () =>
+    {
+        const textarea = textareaRef.current;
+
+        if ( !textarea ) return;
+
+        textarea.style.height = "auto";
+        textarea.style.height = `${ Math.min( textarea.scrollHeight, 120 ) }px`;
+    }, [ message ] );
 
     const handleSubmit = ( e ) =>
     {
@@ -20,24 +33,21 @@ export default function ChatInput ( { onSend, disabled = false } )
     return (
         <form
             onSubmit={ handleSubmit }
-            className="w-full max-w-3xl mx-auto"
+            className="mx-auto w-full max-w-3xl"
         >
-            <div className="flex items-end gap-3
-        rounded-2xl p-3 sm:p-4
-        bg-white/65 backdrop-blur-2xl
-        border border-white/80
-        shadow-[0_8px_35px_rgba(56,36,24,0.08)]
-        focus-within:border-[#8EC5FF] transition"
-            >
-                <button
-                    type="button"
-                    className="p-2 text-[#806F61]
-            hover:text-[#382418] transition"
-                >
-                    <Paperclip size={ 19 } />
-                </button>
+            <div className="
+                flex items-end gap-2 sm:gap-3
+                rounded-2xl
+                border border-white/80
+                bg-white/65 backdrop-blur-2xl
+                p-2.5 sm:p-3
+                shadow-[0_8px_35px_rgba(56,36,24,0.08)]
+                transition
+                focus-within:border-[#8EC5FF]
+            ">
 
                 <textarea
+                    ref={ textareaRef }
                     rows={ 1 }
                     value={ message }
                     onChange={ ( e ) => setMessage( e.target.value ) }
@@ -51,28 +61,33 @@ export default function ChatInput ( { onSend, disabled = false } )
                     } }
                     placeholder="Tell Twiggy what you're craving..."
                     disabled={ disabled }
-                    className="flex-1 resize-none bg-transparent
-            outline-none text-sm text-[#382418]
-            placeholder:text-[#806F61]/70
-            py-2 max-h-32"
+                    className="
+                        min-w-0 flex-1 resize-none
+                        bg-transparent outline-none
+                        px-2 py-2
+                        text-sm leading-6 text-[#382418]
+                        placeholder:text-[#806F61]/70
+                        max-h-[120px] overflow-y-auto
+                        disabled:opacity-50
+                    "
                 />
 
                 <button
                     type="submit"
                     disabled={ !message.trim() || disabled }
-                    className="w-10 h-10 shrink-0 rounded-xl
-            bg-[#8EC5FF] text-[#382418]
-            flex items-center justify-center
-            hover:bg-[#A7D2FF] transition
-            disabled:opacity-40 disabled:cursor-not-allowed"
+                    aria-label="Send message"
+                    className="
+                        flex h-10 w-10 shrink-0 items-center justify-center
+                        rounded-xl
+                        bg-[#8EC5FF] text-[#382418]
+                        transition hover:bg-[#A7D2FF]
+                        disabled:cursor-not-allowed disabled:opacity-40
+                    "
                 >
                     <ArrowUp size={ 20 } />
                 </button>
             </div>
-
-            <p className="text-center text-[10px] text-[#806F61] mt-3">
-                Twiggy can make mistakes. Review your order before confirming.
-            </p>
         </form>
     );
 }
+    

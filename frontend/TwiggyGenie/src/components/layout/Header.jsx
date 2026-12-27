@@ -1,15 +1,17 @@
 import { ShoppingBag, Menu } from "lucide-react";
 
-export default function Header ( { onOpenCart } )
+
+export default function Header ( { onOpenCart, onOpenMenu } )
 {
     return (
-        <header className="h-[72px] shrink-0 flex items-center
-      justify-between px-5 md:px-9
-      border-b border-[#382418]/10">
-
+        <header className="h-[64px] sm:h-[72px] shrink-0 flex items-center justify-between px-3 sm:px-5 md:px-9 border-b border-[#382418]/10">
             <div className="flex items-center gap-3">
-                <button className="md:hidden text-[#382418]">
-                    <Menu size={ 21 } />
+                <button
+                    onClick={ onOpenMenu }
+                    className="md:hidden p-2 -ml-2 rounded-lg text-[#382418] hover:bg-white/60"
+                    aria-label="Open navigation menu"
+                >
+                    <Menu size={ 22 } />
                 </button>
 
                 <div>
@@ -35,6 +37,6 @@ export default function Header ( { onOpenCart } )
                     Your cart
                 </span>
             </button>
-        </header>
+        </header >
     );
 }

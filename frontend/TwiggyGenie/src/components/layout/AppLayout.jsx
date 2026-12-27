@@ -1,59 +1,81 @@
+
 import { useState } from "react";
+
 import Sidebar from "./Sidebar";
 import Header from "./Header";
+
 import ChatWindow from "../chat/ChatWindow";
 import RestaurantExplorer from "../restaurant/RestaurantExplorer";
 import CheckoutPage from "../checkout/CheckoutPage";
 import CartDrawer from "../cart/CartDrawer";
-import OrderHistory from "../../components/orders/OrderHistory"
+import OrderHistory from "../../components/orders/OrderHistory";
 
 export default function AppLayout ()
 {
     const [ activeView, setActiveView ] = useState( "chat" );
     const [ cartOpen, setCartOpen ] = useState( false );
+    const [ sidebarOpen, setSidebarOpen ] = useState( false );
+
+    const handleNavigate = ( view ) =>
+    {
+        setActiveView( view );
+        setSidebarOpen( false );
+    };
 
     return (
-        <div className="min-h-screen bg-[#F2E8DA] p-0 md:p-3">
+        <div className="h-[100dvh] overflow-hidden bg-[#F2E8DA] p-0 md:p-3">
 
-            <div className="min-h-screen md:min-h-[calc(100vh-24px)]
-        flex overflow-hidden md:rounded-2xl
-        border border-[#382418]/10
-        bg-gradient-to-br from-[#F7F0E7] to-[#F2E8DA]
-        shadow-2xl shadow-[#382418]/5">
+            <div className="
+                flex h-full min-h-0 overflow-hidden
+                border border-[#382418]/10
+                bg-gradient-to-br from-[#F7F0E7] to-[#F2E8DA]
+                shadow-2xl shadow-[#382418]/5
+                md:rounded-2xl
+            ">
 
                 <Sidebar
-                    onNavigate={ setActiveView }
+                    onNavigate={ handleNavigate }
                     activeView={ activeView }
+                    isOpen={ sidebarOpen }
+                    onClose={ () => setSidebarOpen( false ) }
                 />
 
+                <div className="flex min-w-0 min-h-0 flex-1 flex-col">
 
-                <div className="flex-1 min-w-0 flex flex-col">
-                    <Header onOpenCart={ () => setCartOpen( true ) } />
+                    <Header
+                        onOpenCart={ () => setCartOpen( true ) }
+                        onOpenMenu={ () => setSidebarOpen( true ) }
+                    />
 
-                    { activeView === "chat" && (
-                        <ChatWindow />
-                    ) }
+                    <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
 
-                    { activeView === "discover" && (
-                        <RestaurantExplorer />
-                    ) }
+                        { activeView === "chat" && (
+                            <ChatWindow />
+                        ) }
 
-                    { activeView === "checkout" && (
-                        <CheckoutPage
-                            onBack={ () => setActiveView( "discover" ) }
-                            onNavigateToOrders={ () => setActiveView( "orders" ) }
-                            onOrderPlaced={ ( order ) =>
-                            {
-                                console.log( "Order successfully placed:", order );
-                            } }
-                        />
-                    ) }
+                        { activeView === "discover" && (
+                            <RestaurantExplorer />
+                        ) }
 
-                    { activeView === "orders" && (
-                        <div className="flex-1 flex items-center justify-center text-[#806F61]">
-                            <OrderHistory />
-                        </div>
-                    ) }
+                        { activeView === "checkout" && (
+                            <CheckoutPage
+                                onBack={ () => setActiveView( "discover" ) }
+                                onNavigateToOrders={ () => setActiveView( "orders" ) }
+                                onOrderPlaced={ ( order ) =>
+                                {
+                                    console.log( "Order successfully placed:", order );
+                                } }
+                            />
+                        ) }
+
+                        { activeView === "orders" && (
+                            <div className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-5 md:p-8">
+                                <OrderHistory />
+                            </div>
+                        ) }
+
+                    </main>
+
                     <CartDrawer
                         isOpen={ cartOpen }
                         onClose={ () => setCartOpen( false ) }
@@ -63,8 +85,8 @@ export default function AppLayout ()
                             setActiveView( "checkout" );
                         } }
                     />
-                </div>
 
+                </div>
             </div>
         </div>
     );
