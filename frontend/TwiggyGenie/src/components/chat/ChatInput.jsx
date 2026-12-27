@@ -62,13 +62,16 @@ export default function ChatInput ( { onSend, disabled = false } )
                     placeholder="Tell Twiggy what you're craving..."
                     disabled={ disabled }
                     className="
-                        min-w-0 flex-1 resize-none
-                        bg-transparent outline-none
-                        px-2 py-2
-                        text-sm leading-6 text-[#382418]
-                        placeholder:text-[#806F61]/70
-                        max-h-[120px] overflow-y-auto
-                        disabled:opacity-50
+                       min-w-0 flex-1
+        resize-none bg-transparent
+        outline-none
+        px-2 py-2
+        text-base sm:text-sm
+        leading-6
+        text-[#382418]
+        placeholder:text-[#806F61]/60
+        max-h-[120px]
+        overflow-y-auto
                     "
                 />
 
@@ -90,4 +93,3 @@ export default function ChatInput ( { onSend, disabled = false } )
         </form>
     );
 }
-    
