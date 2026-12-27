@@ -39,7 +39,7 @@ export default function Register ()
 
         setFormData( ( prev ) => ( {
             ...prev,
-            [ name ]: name === "defaultBudget" ? Number( value ) : value,
+            [ name ]: value,
         } ) );
     };
 
@@ -58,15 +58,20 @@ export default function Register ()
         e.preventDefault();
         setError( "" );
 
-        if ( formData.defaultBudget < 0 )
+        if ( !formData.defaultBudget || Number( formData.defaultBudget ) <= 0 )
         {
-            setError( "Budget cannot be negative." );
+            setError( "Please enter a valid budget." );
             return;
         }
 
         try
         {
-            await register( formData );
+            const payload = {
+                ...formData,
+                defaultBudget: Number( formData.defaultBudget ),
+            };
+
+            await register( payload );
             navigate( "/chat", { replace: true } );
         } catch ( err )
         {
@@ -77,7 +82,7 @@ export default function Register ()
     };
 
     const inputClass =
-        "w-full rounded-xl border border-[#382418]/15 bg-white/60 px-4 py-3 text-sm text-[#382418] outline-none transition focus:border-[#382418]/50 focus:bg-white";
+        "w-full min-w-0 rounded-xl border border-[#382418]/15 bg-white/60 px-4 py-3 text-base sm:text-sm text-[#382418] outline-none transition focus:border-[#382418]/50 focus:bg-white";
 
     return (
         <div className="min-h-screen bg-[#F2E8DA] flex items-center justify-center p-4 md:p-8">
@@ -120,7 +125,7 @@ export default function Register ()
                 </div>
 
                 {/* REGISTRATION FORM */ }
-                <div className="p-6 sm:p-10 lg:p-12">
+                <div className="p-4 sm:p-8 lg:p-12">
                     <div className="mb-8">
                         <div className="flex items-center gap-2 font-semibold text-[#382418] lg:hidden">
                             <Sparkles size={ 20 } />
@@ -295,7 +300,7 @@ export default function Register ()
                                 name="defaultBudget"
                                 value={ formData.defaultBudget }
                                 onChange={ handleChange }
-                                min="0"
+                                min="1"
                                 className={ inputClass }
                                 required
                             />
