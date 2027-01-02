@@ -14,14 +14,14 @@ export default defineConfig({
       registerType: "autoUpdate",
 
       manifest: {
-        name: "Junnu - Question Paper Maker",
-        short_name: "Junnu",
+        name: "TwiggyGenie",
+        short_name: "a chat that automates restaurants entire process",
         description: "Create beautifully formatted question papers.",
         theme_color: "#FFF7F2",
         background_color: "#FFF7F2",
         display: "standalone",
         orientation: "portrait",
-        start_url: "/",
+        start_url: "/login",
 
         icons: [
           {
