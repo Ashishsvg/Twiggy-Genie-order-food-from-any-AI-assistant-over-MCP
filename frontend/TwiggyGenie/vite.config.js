@@ -14,11 +14,11 @@ export default defineConfig({
       registerType: "autoUpdate",
 
       manifest: {
-        name: "TwiggyGenie",
-        short_name: "a chat that automates restaurants entire process",
-        description: "Create beautifully formatted question papers.",
-        theme_color: "#FFF7F2",
-        background_color: "#FFF7F2",
+        name: "Twiggy Genie - AI Food Assistant",
+        short_name: "Twiggy Genie",
+        description: "Your AI-powered restaurant ordering assistant.",
+        theme_color: "#382418",
+        background_color: "#F2E8DA",
         display: "standalone",
         orientation: "portrait",
         start_url: "/login",
