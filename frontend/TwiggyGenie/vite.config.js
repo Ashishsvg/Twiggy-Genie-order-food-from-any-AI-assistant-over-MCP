@@ -21,7 +21,7 @@ export default defineConfig({
         background_color: "#F2E8DA",
         display: "standalone",
         orientation: "portrait",
-        start_url: "/login",
+        start_url: "/",
 
         icons: [
           {
