@@ -21,16 +21,16 @@ export default defineConfig({
         background_color: "#F2E8DA",
         display: "standalone",
         orientation: "portrait",
-        start_url: "/",
+        start_url: "/login",
 
         icons: [
           {
-            src: "./public/image/pwa-192x192.png",
+            src: "/image/pwa-192x192.png",
             sizes: "192x192",
             type: "image/png",
           },
           {
-            src: "./public/image/pwa-512x512.png",
+            src: "/image/pwa-512x512.png",
             sizes: "512x512",
             type: "image/png",
           },
